@@ -4,10 +4,13 @@
   "description": "OpenCart shop with Tailwind CSS",
   "scripts": {
     "build-css": "tailwindcss -i ./catalog/view/stylesheet/input.css -o ./catalog/view/stylesheet/tailwind.css --minify",
-    "watch-css": "tailwindcss -i ./catalog/view/stylesheet/input.css -o ./catalog/view/stylesheet/tailwind.css --watch"
+    "build-scss": "sass ./catalog/view/stylesheet/stylesheet.scss ./catalog/view/stylesheet/stylesheet.css --style=compressed --no-source-map",
+    "build": "npm run build-css && npm run build-scss",
+    "watch-css": "tailwindcss -i ./catalog/view/stylesheet/input.css -o ./catalog/view/stylesheet/tailwind.css --watch",
+    "watch-scss": "sass ./catalog/view/stylesheet/stylesheet.scss ./catalog/view/stylesheet/stylesheet.css --watch"
   },
   "devDependencies": {
+    "sass": "^1.70.0",
     "tailwindcss": "^3.4.0"
   }
 }
-
