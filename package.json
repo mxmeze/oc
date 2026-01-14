@@ -1,0 +1,13 @@
+{
+  "name": "opencart-shop",
+  "version": "1.0.0",
+  "description": "OpenCart shop with Tailwind CSS",
+  "scripts": {
+    "build-css": "tailwindcss -i ./catalog/view/stylesheet/input.css -o ./catalog/view/stylesheet/tailwind.css --minify",
+    "watch-css": "tailwindcss -i ./catalog/view/stylesheet/input.css -o ./catalog/view/stylesheet/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
+

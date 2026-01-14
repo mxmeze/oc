@@ -1,0 +1,134 @@
+{{ header }}
+<div id="product-category">
+  <div class="container-shop py-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-6">
+      <ol class="flex items-center gap-2 text-sm flex-wrap">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="flex items-center gap-2">
+            {% if not loop.last %}
+              <a href="{{ breadcrumb.href }}" class="text-gray-500 hover:text-primary-600 transition-colors">{{ breadcrumb.text }}</a>
+              <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+            {% else %}
+              <span class="text-gray-900 font-medium">{{ breadcrumb.text }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Sidebar -->
+      {% if column_left %}
+        <aside class="w-full lg:w-64 flex-shrink-0">
+          {{ column_left }}
+        </aside>
+      {% endif %}
+
+      <!-- Main Content -->
+      <div id="content" class="flex-1 min-w-0">
+        {{ content_top }}
+        
+        <!-- Category Header -->
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ heading_title }}</h1>
+          
+          {% if image or description %}
+            <div class="card p-6 flex flex-col md:flex-row gap-6">
+              {% if image %}
+                <div class="flex-shrink-0">
+                  <img src="{{ image }}" alt="{{ heading_title }}" class="w-32 h-32 object-cover rounded-xl"/>
+                </div>
+              {% endif %}
+              {% if description %}
+                <div class="text-gray-600 prose prose-sm max-w-none">{{ description }}</div>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Subcategories -->
+        {% if categories %}
+          <div class="mb-8">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">{{ text_refine }}</h2>
+            <div class="flex flex-wrap gap-2">
+              {% for category in categories %}
+                <a href="{{ category.href }}" class="px-4 py-2 bg-gray-100 hover:bg-primary-50 hover:text-primary-600 rounded-full text-sm font-medium transition-colors">
+                  {{ category.name }}
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Products -->
+        {% if products %}
+          <!-- Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-4">
+              <a href="{{ compare }}" id="compare-total" class="text-sm text-gray-600 hover:text-primary-600 transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                {{ text_compare }}
+              </a>
+              
+              <div class="hidden sm:flex items-center gap-1 border border-gray-200 rounded-lg p-1">
+                <button type="button" id="button-grid" class="p-2 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors" title="{{ button_grid }}">
+                  <i class="fa-solid fa-grip"></i>
+                </button>
+                <button type="button" id="button-list" class="p-2 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors" title="{{ button_list }}">
+                  <i class="fa-solid fa-list"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <label for="input-sort" class="text-sm text-gray-600 whitespace-nowrap">{{ text_sort }}</label>
+                <select id="input-sort" class="form-select py-2 text-sm min-w-[180px]" onchange="location = this.value;">
+                  {% for sorts in sorts %}
+                    <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              
+              <div class="flex items-center gap-2">
+                <label for="input-limit" class="text-sm text-gray-600 whitespace-nowrap">{{ text_limit }}</label>
+                <select id="input-limit" class="form-select py-2 text-sm" onchange="location = this.value;">
+                  {% for limits in limits %}
+                    <option value="{{ limits.href }}"{% if limits.value == limit %} selected{% endif %}>{{ limits.text }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="product-list" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
+            {% for product in products %}
+              {{ product.thumb }}
+            {% endfor %}
+          </div>
+
+          <!-- Pagination -->
+          {{ pagination }}
+        {% else %}
+          <div class="card p-12 text-center">
+            <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa-solid fa-box-open text-3xl text-gray-400"></i>
+            </div>
+            <p class="text-gray-600">{{ text_no_results }}</p>
+          </div>
+        {% endif %}
+        
+        {{ content_bottom }}
+      </div>
+
+      {% if column_right %}
+        <aside class="w-full lg:w-64 flex-shrink-0">
+          {{ column_right }}
+        </aside>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{{ footer }}

@@ -1,0 +1,93 @@
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-400 mt-auto">
+  <!-- Main Footer -->
+  <div class="container-shop py-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      
+      <!-- Information -->
+      {% if informations or blog %}
+      <div>
+        <h3 class="text-white font-semibold mb-4">{{ text_information }}</h3>
+        <ul class="space-y-2.5">
+          {% if blog %}
+            <li><a href="{{ blog }}" class="hover:text-white transition-colors">{{ text_blog }}</a></li>
+          {% endif %}
+          {% for information in informations %}
+            <li><a href="{{ information.href }}" class="hover:text-white transition-colors">{{ information.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- Customer Service -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">{{ text_service }}</h3>
+        <ul class="space-y-2.5">
+          <li><a href="{{ contact }}" class="hover:text-white transition-colors">{{ text_contact }}</a></li>
+          <li><a href="{{ return }}" class="hover:text-white transition-colors">{{ text_return }}</a></li>
+          {% if gdpr %}
+            <li><a href="{{ gdpr }}" class="hover:text-white transition-colors">{{ text_gdpr }}</a></li>
+          {% endif %}
+          <li><a href="{{ sitemap }}" class="hover:text-white transition-colors">{{ text_sitemap }}</a></li>
+        </ul>
+      </div>
+
+      <!-- Extras -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">{{ text_extra }}</h3>
+        <ul class="space-y-2.5">
+          <li><a href="{{ manufacturer }}" class="hover:text-white transition-colors">{{ text_manufacturer }}</a></li>
+          {% if affiliate %}
+            <li><a href="{{ affiliate }}" class="hover:text-white transition-colors">{{ text_affiliate }}</a></li>
+          {% endif %}
+          <li><a href="{{ special }}" class="hover:text-white transition-colors">{{ text_special }}</a></li>
+        </ul>
+      </div>
+
+      <!-- Account -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">{{ text_account }}</h3>
+        <ul class="space-y-2.5">
+          <li><a href="{{ account }}" class="hover:text-white transition-colors">{{ text_account }}</a></li>
+          <li><a href="{{ order }}" class="hover:text-white transition-colors">{{ text_order }}</a></li>
+          <li><a href="{{ wishlist }}" class="hover:text-white transition-colors">{{ text_wishlist }}</a></li>
+          <li><a href="{{ newsletter }}" class="hover:text-white transition-colors">{{ text_newsletter }}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Footer -->
+  <div class="border-t border-gray-800">
+    <div class="container-shop py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm">{{ powered }}</p>
+        <div class="flex items-center gap-4">
+          <i class="fa-brands fa-cc-visa text-2xl opacity-50"></i>
+          <i class="fa-brands fa-cc-mastercard text-2xl opacity-50"></i>
+          <i class="fa-brands fa-cc-paypal text-2xl opacity-50"></i>
+          <i class="fa-brands fa-cc-stripe text-2xl opacity-50"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{{ cookie }}
+
+<script src="{{ bootstrap }}" type="text/javascript"></script>
+{% for script in scripts %}
+  <script src="{{ script.href }}" type="text/javascript"></script>
+{% endfor %}
+
+<script>
+// Mobile search toggle
+document.getElementById('mobile-search-toggle')?.addEventListener('click', function() {
+  document.getElementById('mobile-search')?.classList.toggle('hidden');
+});
+</script>
+
+</body>
+</html>

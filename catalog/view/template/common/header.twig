@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html dir="{{ direction }}" lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>{{ title }}</title>
+  <base href="{{ base }}"/>
+  {% if description %}
+    <meta name="description" content="{{ description }}"/>
+  {% endif %}
+  {% if keywords %}
+    <meta name="keywords" content="{{ keywords }}"/>
+  {% endif %}
+  <script src="{{ jquery }}" type="text/javascript"></script>
+  <link href="{{ icons }}" rel="stylesheet" type="text/css"/>
+  <link href="catalog/view/stylesheet/tailwind.css" type="text/css" rel="stylesheet"/>
+  <link href="{{ bootstrap }}" type="text/css" rel="stylesheet" media="screen"/>
+  <link href="{{ stylesheet }}" type="text/css" rel="stylesheet"/>
+  <script src="catalog/view/javascript/common.js" type="text/javascript"></script>
+  {% if icon %}
+    <link rel="icon" href="{{ icon }}" type="image/png">
+  {% endif %}
+  {% for style in styles %}
+    <link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}"/>
+  {% endfor %}
+  {% for script in scripts %}
+    <script src="{{ script.href }}" type="text/javascript"></script>
+  {% endfor %}
+  {% for link in links %}
+    <link href="{{ link.href }}" rel="{{ link.rel }}"/>
+  {% endfor %}
+  {% for analytic in analytics %}
+    {{ analytic }}
+  {% endfor %}
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 min-h-screen flex flex-col">
+
+<!-- Alerts Container -->
+<div id="alert" class="fixed top-4 right-4 z-[100] space-y-2 max-w-sm w-full pointer-events-none">
+</div>
+
+<!-- Top Bar -->
+<div class="bg-gray-900 text-gray-300 text-sm">
+  <div class="container-shop">
+    <div class="flex items-center justify-between py-2">
+      <div class="flex items-center gap-6">
+        {{ currency }}
+        {{ language }}
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="{{ contact }}" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-phone text-xs"></i>
+          <span class="hidden sm:inline">{{ telephone }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Header -->
+<header class="bg-white sticky top-0 z-50 border-b border-gray-100">
+  <div class="container-shop">
+    <div class="flex items-center gap-6 py-4">
+      
+      <!-- Logo -->
+      <div id="logo" class="flex-shrink-0">
+        {% if logo %}
+          <a href="{{ home }}" class="block">
+            <img src="{{ logo }}" alt="{{ name }}" class="h-10 w-auto"/>
+          </a>
+        {% else %}
+          <a href="{{ home }}" class="text-xl font-bold text-gray-900 hover:text-primary-600 transition-colors">
+            {{ name }}
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Search -->
+      <div class="flex-1 max-w-xl hidden md:block">
+        {{ search }}
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 ml-auto">
+        
+        <!-- Mobile Search Toggle -->
+        <button type="button" id="mobile-search-toggle" class="btn-icon md:hidden">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Account Dropdown -->
+        <div class="dropdown">
+          <button type="button" class="btn-icon relative" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-user"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end bg-white rounded-xl shadow-lg border border-gray-100 py-2 min-w-[200px] mt-2">
+            {% if not logged %}
+              <li>
+                <a href="{{ login }}" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="fa-solid fa-right-to-bracket w-4"></i>
+                  {{ text_login }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ register }}" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="fa-solid fa-user-plus w-4"></i>
+                  {{ text_register }}
+                </a>
+              </li>
+            {% else %}
+              <li class="px-4 py-2 border-b border-gray-100">
+                <span class="text-xs text-gray-500 uppercase tracking-wide">{{ text_account }}</span>
+              </li>
+              <li>
+                <a href="{{ account }}" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="fa-solid fa-user w-4"></i>
+                  {{ text_account }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ order }}" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="fa-solid fa-box w-4"></i>
+                  {{ text_order }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ transaction }}" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="fa-solid fa-credit-card w-4"></i>
+                  {{ text_transaction }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ download }}" class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="fa-solid fa-download w-4"></i>
+                  {{ text_download }}
+                </a>
+              </li>
+              <li class="border-t border-gray-100 mt-2 pt-2">
+                <a href="{{ logout }}" class="flex items-center gap-3 px-4 py-2.5 text-red-600 hover:bg-red-50 transition-colors">
+                  <i class="fa-solid fa-right-from-bracket w-4"></i>
+                  {{ text_logout }}
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <!-- Wishlist -->
+        <a href="{{ wishlist }}" id="wishlist-total" class="btn-icon relative" title="{{ text_wishlist }}">
+          <i class="fa-solid fa-heart"></i>
+        </a>
+
+        <!-- Cart -->
+        <div id="cart">
+          {{ cart }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Search (Hidden by default) -->
+    <div id="mobile-search" class="hidden pb-4 md:hidden">
+      {{ search }}
+    </div>
+  </div>
+</header>
+
+<!-- Navigation -->
+{{ menu }}
+
+<!-- Main Content -->
+<main class="flex-1">

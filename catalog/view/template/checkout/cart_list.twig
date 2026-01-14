@@ -1,0 +1,155 @@
+{% if products %}
+  {% if error_warning %}
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 mb-4 flex items-center gap-3">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <span class="flex-1">{{ error_warning }}</span>
+    </div>
+  {% endif %}
+  {% if error_stock %}
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 mb-4 flex items-center gap-3">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <span class="flex-1">{{ error_stock }}</span>
+    </div>
+  {% endif %}
+  {% if success %}
+    <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl p-4 mb-4 flex items-center gap-3">
+      <i class="fa-solid fa-circle-check"></i>
+      <span class="flex-1">{{ success }}</span>
+    </div>
+  {% endif %}
+  {% if attention %}
+    <div class="bg-blue-50 border border-blue-200 text-blue-800 rounded-xl p-4 mb-4 flex items-center gap-3">
+      <i class="fa-solid fa-circle-info"></i>
+      <span class="flex-1">{{ attention }}</span>
+    </div>
+  {% endif %}
+
+  <div id="output-cart" class="space-y-4">
+    <!-- Cart Items -->
+    <div class="card overflow-hidden">
+      <!-- Desktop Table Header -->
+      <div class="hidden md:grid md:grid-cols-12 gap-4 p-4 bg-gray-50 border-b border-gray-200 text-sm font-medium text-gray-600">
+        <div class="col-span-6">{{ column_name }}</div>
+        <div class="col-span-2 text-center">{{ column_quantity }}</div>
+        <div class="col-span-2 text-right">{{ column_price }}</div>
+        <div class="col-span-2 text-right">{{ column_total }}</div>
+      </div>
+      
+      <!-- Cart Items -->
+      <div class="divide-y divide-gray-200">
+        {% for product in products %}
+          <div class="p-4 md:grid md:grid-cols-12 md:gap-4 md:items-center">
+            <!-- Product Info -->
+            <div class="col-span-6 flex gap-4 mb-4 md:mb-0">
+              {% if product.thumb %}
+                <a href="{{ product.href }}" class="flex-shrink-0">
+                  <img src="{{ product.thumb }}" alt="{{ product.name }}" class="w-20 h-20 object-cover rounded-xl"/>
+                </a>
+              {% endif %}
+              <div class="flex-1 min-w-0">
+                <a href="{{ product.href }}" class="font-medium text-gray-900 hover:text-primary-600 transition-colors">
+                  {{ product.name }}
+                </a>
+                {% if not product.stock %}
+                  <span class="badge-danger ml-2">Out of Stock</span>
+                {% endif %}
+                <ul class="text-sm text-gray-500 mt-1 space-y-0.5">
+                  <li>{{ text_model }}: {{ product.model }}</li>
+                  {% for option in product.option %}
+                    <li>{{ option.name }}: {{ option.value }}</li>
+                  {% endfor %}
+                  {% if product.subscription %}
+                    <li>{{ text_subscription }}: {{ product.subscription }}</li>
+                  {% endif %}
+                  {% if product.reward %}
+                    <li>{{ text_points }}: {{ product.reward }}</li>
+                  {% endif %}
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Quantity -->
+            <div class="col-span-2 mb-4 md:mb-0">
+              <form method="post" data-oc-target="#shopping-cart">
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                    <input type="text" name="quantity" value="{{ product.quantity }}" class="w-12 text-center border-0 focus:ring-0 text-sm py-2"/>
+                    <input type="hidden" name="key" value="{{ product.cart_id }}"/>
+                    <button type="submit" formaction="{{ edit }}" class="p-2 text-gray-500 hover:text-primary-600 hover:bg-gray-100 transition-colors" title="{{ button_update }}">
+                      <i class="fa-solid fa-rotate text-sm"></i>
+                    </button>
+                  </div>
+                  <a href="{{ product.remove }}" class="btn-remove p-2 text-gray-400 hover:text-red-600 transition-colors" title="{{ button_remove }}">
+                    <i class="fa-solid fa-trash"></i>
+                  </a>
+                </div>
+                {% if product.minimum %}
+                  <p class="text-xs text-red-600 mt-1">{{ product.minimum }}</p>
+                {% endif %}
+              </form>
+            </div>
+            
+            <!-- Price -->
+            <div class="col-span-2 text-right text-gray-600 text-sm md:text-base">
+              <span class="md:hidden text-gray-500">{{ column_price }}: </span>
+              {{ product.price }}
+            </div>
+            
+            <!-- Total -->
+            <div class="col-span-2 text-right font-semibold text-gray-900">
+              <span class="md:hidden text-gray-500 font-normal">{{ column_total }}: </span>
+              {{ product.total }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Totals -->
+    <div class="card p-6">
+      <div id="checkout-total" class="space-y-2">
+        {% for total in totals %}
+          <div class="flex justify-between {% if loop.last %}text-lg font-bold text-gray-900 pt-2 border-t border-gray-200{% else %}text-gray-600{% endif %}">
+            <span>{{ total.title }}</span>
+            <span>{{ total.text }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if modules %}
+      <div class="card p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-2">{{ text_next }}</h2>
+        <p class="text-gray-600 mb-4">{{ text_next_choice }}</p>
+        <div id="accordion" class="accordion space-y-2">
+          {% for module in modules %}
+            {{ module }}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+      <a href="{{ continue }}" class="btn-secondary order-2 sm:order-1">
+        <i class="fa-solid fa-arrow-left"></i>
+        {{ button_shopping }}
+      </a>
+      <a href="{{ checkout }}" class="btn-primary order-1 sm:order-2 w-full sm:w-auto">
+        {{ button_checkout }}
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+{% else %}
+  <div class="card p-12 text-center">
+    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+      <i class="fa-solid fa-cart-shopping text-4xl text-gray-400"></i>
+    </div>
+    <h2 class="text-xl font-semibold text-gray-900 mb-2">Your cart is empty</h2>
+    <p class="text-gray-600 mb-6">{{ text_no_results }}</p>
+    <a href="{{ continue }}" class="btn-primary">
+      {{ button_continue }}
+    </a>
+  </div>
+{% endif %}

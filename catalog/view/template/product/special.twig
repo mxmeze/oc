@@ -1,0 +1,91 @@
+{{ header }}
+<div id="product-special">
+  <div class="container-shop py-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-6">
+      <ol class="flex items-center gap-2 text-sm flex-wrap">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="flex items-center gap-2">
+            {% if not loop.last %}
+              <a href="{{ breadcrumb.href }}" class="text-gray-500 hover:text-primary-600 transition-colors">{{ breadcrumb.text }}</a>
+              <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+            {% else %}
+              <span class="text-gray-900 font-medium">{{ breadcrumb.text }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      {{ column_left }}
+      
+      <div id="content" class="flex-1">
+        {{ content_top }}
+        
+        <div class="flex items-center gap-4 mb-8">
+          <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center">
+            <i class="fa-solid fa-tag text-2xl text-red-600"></i>
+          </div>
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">{{ heading_title }}</h1>
+            <p class="text-gray-500">Special deals and discounts</p>
+          </div>
+        </div>
+
+        {% if products %}
+          <!-- Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-4">
+              <a href="{{ compare }}" id="compare-total" class="text-sm text-gray-600 hover:text-primary-600 transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                {{ text_compare }}
+              </a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <label for="input-sort" class="text-sm text-gray-600 whitespace-nowrap">{{ text_sort }}</label>
+                <select id="input-sort" class="form-select py-2 text-sm min-w-[180px]" onchange="location = this.value;">
+                  {% for sorts in sorts %}
+                    <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              
+              <div class="flex items-center gap-2">
+                <label for="input-limit" class="text-sm text-gray-600 whitespace-nowrap">{{ text_limit }}</label>
+                <select id="input-limit" class="form-select py-2 text-sm" onchange="location = this.value;">
+                  {% for limits in limits %}
+                    <option value="{{ limits.href }}"{% if limits.value == limit %} selected{% endif %}>{{ limits.text }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
+            {% for product in products %}
+              {{ product.thumb }}
+            {% endfor %}
+          </div>
+
+          {{ pagination }}
+        {% else %}
+          <div class="card p-12 text-center">
+            <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa-solid fa-tag text-3xl text-gray-400"></i>
+            </div>
+            <p class="text-gray-600">{{ text_no_results }}</p>
+          </div>
+        {% endif %}
+        
+        {{ content_bottom }}
+      </div>
+
+      {{ column_right }}
+    </div>
+  </div>
+</div>
+{{ footer }}

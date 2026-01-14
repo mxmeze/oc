@@ -1,0 +1,190 @@
+{{ header }}
+<div id="account-account">
+  <div class="container-shop py-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-6">
+      <ol class="flex items-center gap-2 text-sm flex-wrap">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="flex items-center gap-2">
+            {% if not loop.last %}
+              <a href="{{ breadcrumb.href }}" class="text-gray-500 hover:text-primary-600 transition-colors">{{ breadcrumb.text }}</a>
+              <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+            {% else %}
+              <span class="text-gray-900 font-medium">{{ breadcrumb.text }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    {% if success %}
+      <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl p-4 mb-6 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check"></i>
+        <span class="flex-1">{{ success }}</span>
+      </div>
+    {% endif %}
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      {{ column_left }}
+      
+      <div id="content" class="flex-1">
+        {{ content_top }}
+        
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">{{ text_my_account }}</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Account Settings -->
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-user text-primary-600"></i>
+              </div>
+              <h2 class="font-semibold text-gray-900">{{ text_my_account }}</h2>
+            </div>
+            <ul class="space-y-2">
+              <li>
+                <a href="{{ edit }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-pen-to-square w-4 text-sm"></i>
+                  {{ text_edit }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ password }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-key w-4 text-sm"></i>
+                  {{ text_password }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ payment_method }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-credit-card w-4 text-sm"></i>
+                  {{ text_payment_method }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ address }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-location-dot w-4 text-sm"></i>
+                  {{ text_address }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ wishlist }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-heart w-4 text-sm"></i>
+                  {{ text_wishlist }}
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Orders -->
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-box text-amber-600"></i>
+              </div>
+              <h2 class="font-semibold text-gray-900">{{ text_my_orders }}</h2>
+            </div>
+            <ul class="space-y-2">
+              <li>
+                <a href="{{ order }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-list w-4 text-sm"></i>
+                  {{ text_order }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ subscription }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-rotate w-4 text-sm"></i>
+                  {{ text_subscription }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ download }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-download w-4 text-sm"></i>
+                  {{ text_download }}
+                </a>
+              </li>
+              {% if reward %}
+                <li>
+                  <a href="{{ reward }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                    <i class="fa-solid fa-gift w-4 text-sm"></i>
+                    {{ text_reward }}
+                  </a>
+                </li>
+              {% endif %}
+              <li>
+                <a href="{{ return }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-arrow-rotate-left w-4 text-sm"></i>
+                  {{ text_return }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ transaction }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                  <i class="fa-solid fa-money-bill-wave w-4 text-sm"></i>
+                  {{ text_transaction }}
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Newsletter & Affiliate -->
+          <div class="space-y-6">
+            {% if affiliate %}
+              <div class="card p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-handshake text-green-600"></i>
+                  </div>
+                  <h2 class="font-semibold text-gray-900">{{ text_my_affiliate }}</h2>
+                </div>
+                <ul class="space-y-2">
+                  {% if not tracking %}
+                    <li>
+                      <a href="{{ affiliate }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                        <i class="fa-solid fa-plus w-4 text-sm"></i>
+                        {{ text_affiliate_add }}
+                      </a>
+                    </li>
+                  {% else %}
+                    <li>
+                      <a href="{{ affiliate }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                        <i class="fa-solid fa-pen-to-square w-4 text-sm"></i>
+                        {{ text_affiliate_edit }}
+                      </a>
+                    </li>
+                    <li>
+                      <a href="{{ tracking }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                        <i class="fa-solid fa-chart-line w-4 text-sm"></i>
+                        {{ text_tracking }}
+                      </a>
+                    </li>
+                  {% endif %}
+                </ul>
+              </div>
+            {% endif %}
+            
+            <div class="card p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+                  <i class="fa-solid fa-envelope text-purple-600"></i>
+                </div>
+                <h2 class="font-semibold text-gray-900">{{ text_my_newsletter }}</h2>
+              </div>
+              <ul class="space-y-2">
+                <li>
+                  <a href="{{ newsletter }}" class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors py-1">
+                    <i class="fa-solid fa-bell w-4 text-sm"></i>
+                    {{ text_newsletter }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        {{ content_bottom }}
+      </div>
+      
+      {{ column_right }}
+    </div>
+  </div>
+</div>
+{{ footer }}

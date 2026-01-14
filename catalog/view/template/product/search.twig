@@ -1,0 +1,141 @@
+{{ header }}
+<div id="product-search">
+  <div class="container-shop py-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-6">
+      <ol class="flex items-center gap-2 text-sm flex-wrap">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="flex items-center gap-2">
+            {% if not loop.last %}
+              <a href="{{ breadcrumb.href }}" class="text-gray-500 hover:text-primary-600 transition-colors">{{ breadcrumb.text }}</a>
+              <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+            {% else %}
+              <span class="text-gray-900 font-medium">{{ breadcrumb.text }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      {{ column_left }}
+      
+      <div id="content" class="flex-1 min-w-0">
+        {{ content_top }}
+        
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">{{ heading_title }}</h1>
+        
+        <!-- Search Form -->
+        <div class="card p-6 mb-8">
+          <form action="{{ action }}" method="get" class="space-y-4">
+            <input type="hidden" name="route" value="product/search"/>
+            <input type="hidden" name="language" value="{{ language }}"/>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+              <div class="flex-1">
+                <label for="input-search" class="form-label">{{ entry_search }}</label>
+                <input type="text" name="search" value="{{ search }}" id="input-search" class="form-input" placeholder="Search products..."/>
+              </div>
+              <div class="sm:w-48">
+                <label for="input-category" class="form-label">{{ entry_category }}</label>
+                <select name="category_id" id="input-category" class="form-select">
+                  <option value="0">{{ text_category }}</option>
+                  {% for category_1 in categories %}
+                    {% if category_1.category_id == category_id %}
+                      <option value="{{ category_1.category_id }}" selected>{{ category_1.name }}</option>
+                    {% else %}
+                      <option value="{{ category_1.category_id }}">{{ category_1.name }}</option>
+                    {% endif %}
+                    {% for category_2 in category_1.children %}
+                      {% if category_2.category_id == category_id %}
+                        <option value="{{ category_2.category_id }}" selected>&nbsp;&nbsp;&nbsp;&nbsp;{{ category_2.name }}</option>
+                      {% else %}
+                        <option value="{{ category_2.category_id }}">&nbsp;&nbsp;&nbsp;&nbsp;{{ category_2.name }}</option>
+                      {% endif %}
+                      {% for category_3 in category_2.children %}
+                        {% if category_3.category_id == category_id %}
+                          <option value="{{ category_3.category_id }}" selected>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ category_3.name }}</option>
+                        {% else %}
+                          <option value="{{ category_3.category_id }}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ category_3.name }}</option>
+                        {% endif %}
+                      {% endfor %}
+                    {% endfor %}
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-6">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="sub_category" value="1" id="input-sub-category" {% if sub_category %}checked{% endif %} class="w-4 h-4 text-primary-600 rounded"/>
+                <span class="text-sm text-gray-700">{{ entry_sub_category }}</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="description" value="1" id="input-description" {% if description %}checked{% endif %} class="w-4 h-4 text-primary-600 rounded"/>
+                <span class="text-sm text-gray-700">{{ entry_description }}</span>
+              </label>
+              <button type="submit" class="btn-primary ml-auto">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                {{ button_search }}
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Results -->
+        {% if products %}
+          <!-- Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-4">
+              <a href="{{ compare }}" id="compare-total" class="text-sm text-gray-600 hover:text-primary-600 transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                {{ text_compare }}
+              </a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <label for="input-sort" class="text-sm text-gray-600 whitespace-nowrap">{{ text_sort }}</label>
+                <select id="input-sort" class="form-select py-2 text-sm min-w-[180px]" onchange="location = this.value;">
+                  {% for sorts in sorts %}
+                    <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              
+              <div class="flex items-center gap-2">
+                <label for="input-limit" class="text-sm text-gray-600 whitespace-nowrap">{{ text_limit }}</label>
+                <select id="input-limit" class="form-select py-2 text-sm" onchange="location = this.value;">
+                  {% for limits in limits %}
+                    <option value="{{ limits.href }}"{% if limits.value == limit %} selected{% endif %}>{{ limits.text }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
+            {% for product in products %}
+              {{ product.thumb }}
+            {% endfor %}
+          </div>
+
+          {{ pagination }}
+        {% else %}
+          <div class="card p-12 text-center">
+            <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa-solid fa-magnifying-glass text-3xl text-gray-400"></i>
+            </div>
+            <p class="text-gray-600">{{ text_no_results }}</p>
+          </div>
+        {% endif %}
+        
+        {{ content_bottom }}
+      </div>
+
+      {{ column_right }}
+    </div>
+  </div>
+</div>
+{{ footer }}

@@ -1,0 +1,126 @@
+{{ header }}
+<div id="information-contact">
+  <div class="container-shop py-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-6">
+      <ol class="flex items-center gap-2 text-sm flex-wrap">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="flex items-center gap-2">
+            {% if not loop.last %}
+              <a href="{{ breadcrumb.href }}" class="text-gray-500 hover:text-primary-600 transition-colors">{{ breadcrumb.text }}</a>
+              <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+            {% else %}
+              <span class="text-gray-900 font-medium">{{ breadcrumb.text }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      {{ column_left }}
+      
+      <div id="content" class="flex-1">
+        {{ content_top }}
+        
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">{{ heading_title }}</h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Contact Info -->
+          <div class="card p-6 lg:p-8">
+            <h2 class="text-xl font-semibold text-gray-900 mb-6">{{ text_location }}</h2>
+            
+            <div class="space-y-6">
+              <div class="flex gap-4">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i class="fa-solid fa-location-dot text-primary-600"></i>
+                </div>
+                <div>
+                  <h3 class="font-medium text-gray-900 mb-1">{{ text_address }}</h3>
+                  <address class="text-gray-600 not-italic">{{ address }}</address>
+                </div>
+              </div>
+              
+              {% if geocode %}
+                <div class="flex gap-4">
+                  <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-map text-green-600"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-medium text-gray-900 mb-1">{{ text_geocode }}</h3>
+                    <p class="text-gray-600">{{ geocode }}</p>
+                  </div>
+                </div>
+              {% endif %}
+              
+              {% if telephone %}
+                <div class="flex gap-4">
+                  <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-phone text-blue-600"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-medium text-gray-900 mb-1">{{ text_telephone }}</h3>
+                    <p class="text-gray-600">{{ telephone }}</p>
+                  </div>
+                </div>
+              {% endif %}
+              
+              <div class="flex gap-4">
+                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i class="fa-solid fa-clock text-purple-600"></i>
+                </div>
+                <div>
+                  <h3 class="font-medium text-gray-900 mb-1">{{ text_open }}</h3>
+                  <p class="text-gray-600">{{ open }}</p>
+                </div>
+              </div>
+              
+              {% if comment %}
+                <div class="p-4 bg-gray-50 rounded-xl">
+                  <p class="text-gray-600 text-sm">{{ comment }}</p>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+          
+          <!-- Contact Form -->
+          <div class="card p-6 lg:p-8">
+            <h2 class="text-xl font-semibold text-gray-900 mb-6">{{ text_contact }}</h2>
+            
+            <form id="form-contact" action="{{ send }}" method="post" data-oc-toggle="ajax" class="space-y-4">
+              <div>
+                <label for="input-name" class="form-label">{{ entry_name }} <span class="text-red-500">*</span></label>
+                <input type="text" name="name" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-input"/>
+                <div id="error-name" class="form-error hidden"></div>
+              </div>
+              
+              <div>
+                <label for="input-email" class="form-label">{{ entry_email }} <span class="text-red-500">*</span></label>
+                <input type="email" name="email" value="{{ email }}" placeholder="you@example.com" id="input-email" class="form-input"/>
+                <div id="error-email" class="form-error hidden"></div>
+              </div>
+              
+              <div>
+                <label for="input-enquiry" class="form-label">{{ entry_enquiry }} <span class="text-red-500">*</span></label>
+                <textarea name="enquiry" rows="6" placeholder="{{ entry_enquiry }}" id="input-enquiry" class="form-input">{{ enquiry }}</textarea>
+                <div id="error-enquiry" class="form-error hidden"></div>
+              </div>
+              
+              {{ captcha }}
+              
+              <button type="submit" class="btn-primary w-full">
+                <i class="fa-solid fa-paper-plane"></i>
+                {{ button_submit }}
+              </button>
+            </form>
+          </div>
+        </div>
+        
+        {{ content_bottom }}
+      </div>
+      
+      {{ column_right }}
+    </div>
+  </div>
+</div>
+{{ footer }}

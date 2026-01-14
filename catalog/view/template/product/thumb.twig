@@ -1,0 +1,58 @@
+<div class="product-thumb card-hover group h-full flex flex-col">
+  <!-- Product Image -->
+  <div class="relative overflow-hidden bg-gray-100 aspect-square">
+    <a href="{{ href }}" class="block">
+      <img src="{{ thumb }}" alt="{{ name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+    </a>
+    
+    {% if special %}
+      <span class="absolute top-3 left-3 badge-danger">Sale</span>
+    {% endif %}
+    
+    <!-- Quick Actions -->
+    <div class="absolute inset-x-3 bottom-3 flex gap-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+      <form method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart" class="flex-1 flex gap-2">
+        <button type="submit" formaction="{{ cart_add }}" class="flex-1 bg-white/95 backdrop-blur-sm text-gray-900 hover:bg-primary-600 hover:text-white font-medium py-2.5 px-4 rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2">
+          <i class="fa-solid fa-shopping-bag"></i>
+          <span class="text-sm">Add to Cart</span>
+        </button>
+        <button type="submit" formaction="{{ wishlist_add }}" class="bg-white/95 backdrop-blur-sm text-gray-600 hover:text-red-500 p-2.5 rounded-xl transition-colors shadow-sm" title="{{ button_wishlist }}">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+        <input type="hidden" name="product_id" value="{{ product_id }}"/>
+        <input type="hidden" name="quantity" value="{{ minimum }}"/>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Product Info -->
+  <div class="p-4 flex flex-col flex-1">
+    <h3 class="font-medium text-gray-900 mb-1 line-clamp-2 group-hover:text-primary-600 transition-colors">
+      <a href="{{ href }}">{{ name }}</a>
+    </h3>
+    
+    {% if review_status and rating %}
+      <div class="flex items-center gap-1 mb-2">
+        {% for i in 1..5 %}
+          <i class="fa-{% if rating >= i %}solid{% else %}regular{% endif %} fa-star text-xs {% if rating >= i %}text-amber-400{% else %}text-gray-300{% endif %}"></i>
+        {% endfor %}
+      </div>
+    {% endif %}
+    
+    <div class="mt-auto pt-2">
+      {% if price %}
+        <div class="flex items-baseline gap-2">
+          {% if special %}
+            <span class="text-lg font-bold text-gray-900">{{ special }}</span>
+            <span class="text-sm text-gray-400 line-through">{{ price }}</span>
+          {% else %}
+            <span class="text-lg font-bold text-gray-900">{{ price }}</span>
+          {% endif %}
+        </div>
+        {% if tax %}
+          <p class="text-xs text-gray-500 mt-0.5">{{ text_tax }} {{ tax }}</p>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>

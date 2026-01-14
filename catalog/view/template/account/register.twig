@@ -1,0 +1,236 @@
+{{ header }}
+<div id="account-register">
+  <div class="container-shop py-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-6">
+      <ol class="flex items-center gap-2 text-sm flex-wrap">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="flex items-center gap-2">
+            {% if not loop.last %}
+              <a href="{{ breadcrumb.href }}" class="text-gray-500 hover:text-primary-600 transition-colors">{{ breadcrumb.text }}</a>
+              <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+            {% else %}
+              <span class="text-gray-900 font-medium">{{ breadcrumb.text }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      {{ column_left }}
+      
+      <div id="content" class="flex-1">
+        {{ content_top }}
+        
+        <div class="max-w-2xl mx-auto">
+          <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ heading_title }}</h1>
+            <p class="text-gray-600">{{ text_account_already }}</p>
+          </div>
+          
+          <form id="form-register" action="{{ register }}" method="post" data-oc-toggle="ajax" class="card p-6 lg:p-8">
+            <!-- Account Details -->
+            <div class="mb-8">
+              <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-user text-primary-600"></i>
+                {{ text_your_details }}
+              </h2>
+              
+              <div class="space-y-4">
+                {% if customer_groups|length > 1 %}
+                  <div>
+                    <label for="input-customer-group" class="form-label">{{ entry_customer_group }} <span class="text-red-500">*</span></label>
+                    <select name="customer_group_id" id="input-customer-group" class="form-select">
+                      {% for customer_group in customer_groups %}
+                        <option value="{{ customer_group.customer_group_id }}"{% if customer_group.customer_group_id == customer_group_id %} selected{% endif %}>{{ customer_group.name }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                {% endif %}
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="input-firstname" class="form-label">{{ entry_firstname }} <span class="text-red-500">*</span></label>
+                    <input type="text" name="firstname" value="" placeholder="{{ entry_firstname }}" id="input-firstname" class="form-input"/>
+                    <div id="error-firstname" class="form-error hidden"></div>
+                  </div>
+                  <div>
+                    <label for="input-lastname" class="form-label">{{ entry_lastname }} <span class="text-red-500">*</span></label>
+                    <input type="text" name="lastname" value="" placeholder="{{ entry_lastname }}" id="input-lastname" class="form-input"/>
+                    <div id="error-lastname" class="form-error hidden"></div>
+                  </div>
+                </div>
+                
+                <div>
+                  <label for="input-email" class="form-label">{{ entry_email }} <span class="text-red-500">*</span></label>
+                  <input type="email" name="email" value="" placeholder="you@example.com" id="input-email" class="form-input"/>
+                  <div id="error-email" class="form-error hidden"></div>
+                </div>
+
+                {% if config_telephone_display %}
+                  <div>
+                    <label for="input-telephone" class="form-label">{{ entry_telephone }}{% if config_telephone_required %} <span class="text-red-500">*</span>{% endif %}</label>
+                    <input type="tel" name="telephone" value="" placeholder="{{ entry_telephone }}" id="input-telephone" class="form-input"/>
+                    <div id="error-telephone" class="form-error hidden"></div>
+                  </div>
+                {% endif %}
+
+                {% for custom_field in custom_fields %}
+                  {% if custom_field.type == 'select' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <select name="custom_field[{{ custom_field.custom_field_id }}]" id="input-custom-field-{{ custom_field.custom_field_id }}" class="form-select">
+                        <option value="">{{ text_select }}</option>
+                        {% for custom_field_value in custom_field.custom_field_value %}
+                          <option value="{{ custom_field_value.custom_field_value_id }}">{{ custom_field_value.name }}</option>
+                        {% endfor %}
+                      </select>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+
+                  {% if custom_field.type == 'radio' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <div class="space-y-2">
+                        {% for custom_field_value in custom_field.custom_field_value %}
+                          <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="custom_field[{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" class="w-4 h-4 text-primary-600"/>
+                            <span>{{ custom_field_value.name }}</span>
+                          </label>
+                        {% endfor %}
+                      </div>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+
+                  {% if custom_field.type == 'checkbox' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <div class="space-y-2">
+                        {% for custom_field_value in custom_field.custom_field_value %}
+                          <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" name="custom_field[{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" class="w-4 h-4 text-primary-600 rounded"/>
+                            <span>{{ custom_field_value.name }}</span>
+                          </label>
+                        {% endfor %}
+                      </div>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+
+                  {% if custom_field.type == 'text' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <input type="text" name="custom_field[{{ custom_field.custom_field_id }}]" value="" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="form-input"/>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+
+                  {% if custom_field.type == 'textarea' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <textarea name="custom_field[{{ custom_field.custom_field_id }}]" rows="4" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="form-input"></textarea>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+
+                  {% if custom_field.type == 'file' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <button type="button" id="button-custom-field-{{ custom_field.custom_field_id }}" data-oc-toggle="upload" data-oc-url="{{ upload }}" data-oc-target="#input-custom-field-{{ custom_field.custom_field_id }}" data-oc-size-max="{{ config_file_max_size }}" data-oc-size-error="{{ error_upload_size }}" class="btn-secondary">
+                        <i class="fa-solid fa-upload"></i> {{ button_upload }}
+                      </button>
+                      <input type="hidden" name="custom_field[{{ custom_field.custom_field_id }}]" value="" id="input-custom-field-{{ custom_field.custom_field_id }}"/>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+
+                  {% if custom_field.type == 'date' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <input type="date" name="custom_field[{{ custom_field.custom_field_id }}]" value="" id="input-custom-field-{{ custom_field.custom_field_id }}" class="form-input"/>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+
+                  {% if custom_field.type == 'time' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <input type="time" name="custom_field[{{ custom_field.custom_field_id }}]" value="" id="input-custom-field-{{ custom_field.custom_field_id }}" class="form-input"/>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+
+                  {% if custom_field.type == 'datetime' %}
+                    <div class="custom-field custom-field-{{ custom_field.custom_field_id }}">
+                      <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="form-label">{{ custom_field.name }}{% if custom_field.required %} <span class="text-red-500">*</span>{% endif %}</label>
+                      <input type="datetime-local" name="custom_field[{{ custom_field.custom_field_id }}]" value="" id="input-custom-field-{{ custom_field.custom_field_id }}" class="form-input"/>
+                      <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="form-error hidden"></div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+            
+            <!-- Password -->
+            <div class="mb-8">
+              <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-lock text-primary-600"></i>
+                {{ text_your_password }}
+              </h2>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-password" class="form-label">{{ entry_password }} <span class="text-red-500">*</span></label>
+                  <input type="password" name="password" value="" placeholder="••••••••" id="input-password" class="form-input"/>
+                  <div id="error-password" class="form-error hidden"></div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Newsletter -->
+            <div class="mb-8">
+              <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-envelope text-primary-600"></i>
+                {{ text_newsletter }}
+              </h2>
+              
+              <label class="flex items-center gap-3 cursor-pointer p-4 border border-gray-200 rounded-xl hover:border-primary-500 transition-colors">
+                <input type="checkbox" name="newsletter" value="1" id="input-newsletter" class="w-5 h-5 text-primary-600 rounded"/>
+                <div>
+                  <span class="font-medium text-gray-900">{{ entry_newsletter }}</span>
+                  <p class="text-sm text-gray-500">Get the latest updates, deals, and special offers.</p>
+                </div>
+              </label>
+            </div>
+            
+            {{ captcha }}
+            
+            <!-- Terms -->
+            <div class="mb-6 p-4 bg-gray-50 rounded-xl">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" name="agree" value="1" id="input-agree" class="w-5 h-5 text-primary-600 rounded mt-0.5"/>
+                <span class="text-sm text-gray-600">
+                  I have read and agree to the <a href="{{ privacy }}" class="link" target="_blank">{{ text_agree }}</a>
+                </span>
+              </label>
+              <div id="error-agree" class="form-error hidden"></div>
+            </div>
+            
+            <button type="submit" class="btn-primary w-full py-3">
+              <i class="fa-solid fa-user-plus"></i>
+              {{ button_continue }}
+            </button>
+          </form>
+        </div>
+        
+        {{ content_bottom }}
+      </div>
+      
+      {{ column_right }}
+    </div>
+  </div>
+</div>
+{{ footer }}

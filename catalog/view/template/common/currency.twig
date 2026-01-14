@@ -1,0 +1,15 @@
+<div class="dropdown">
+  <button type="button" class="flex items-center gap-1 text-sm hover:text-white transition-colors" data-bs-toggle="dropdown">
+    <strong>{{ code }}</strong>
+    <i class="fa-solid fa-chevron-down text-[10px] opacity-50"></i>
+  </button>
+  <ul class="dropdown-menu bg-white rounded-xl shadow-lg border border-gray-100 py-2 min-w-[120px] mt-2">
+    {% for currency in currencies %}
+      <li>
+        <a href="{{ currency.href }}" class="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-50 transition-colors {% if currency.code == code %}text-primary-600 font-medium{% endif %}">
+          {{ currency.symbol_left }}{{ currency.symbol_right }} {{ currency.code }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

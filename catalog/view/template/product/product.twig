@@ -1,0 +1,451 @@
+{{ header }}
+<div id="product-info">
+  <div class="container-shop py-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-6">
+      <ol class="flex items-center gap-2 text-sm flex-wrap">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="flex items-center gap-2">
+            {% if not loop.last %}
+              <a href="{{ breadcrumb.href }}" class="text-gray-500 hover:text-primary-600 transition-colors">{{ breadcrumb.text }}</a>
+              <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+            {% else %}
+              <span class="text-gray-900 font-medium">{{ breadcrumb.text }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      {{ column_left }}
+      
+      <div id="content" class="flex-1 min-w-0">
+        {{ content_top }}
+        
+        <!-- Product Main Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
+          
+          <!-- Product Gallery -->
+          {% if thumb or images %}
+          <div class="space-y-4">
+            <div class="image magnific-popup">
+              {% if thumb %}
+                <a href="{{ popup }}" title="{{ heading_title }}" class="block card overflow-hidden">
+                  <img src="{{ thumb }}" alt="{{ heading_title }}" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-500"/>
+                </a>
+              {% endif %}
+            </div>
+            {% if images %}
+              <div class="grid grid-cols-5 gap-2">
+                {% for image in images %}
+                  <a href="{{ image.popup }}" title="{{ heading_title }}" class="block card overflow-hidden">
+                    <img src="{{ image.thumb }}" alt="{{ heading_title }}" class="w-full aspect-square object-cover hover:opacity-80 transition-opacity"/>
+                  </a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          {% endif %}
+          
+          <!-- Product Details -->
+          <div class="space-y-6">
+            <div>
+              <h1 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-3">{{ heading_title }}</h1>
+              
+              <!-- Rating -->
+              {% if review_status %}
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-0.5">
+                    {% for i in 1..5 %}
+                      <i class="fa-{% if rating >= i %}solid{% else %}regular{% endif %} fa-star {% if rating >= i %}text-amber-400{% else %}text-gray-300{% endif %}"></i>
+                    {% endfor %}
+                  </div>
+                  <a href="#reviews" class="text-sm text-gray-500 hover:text-primary-600 transition-colors">
+                    {{ text_reviews }}
+                  </a>
+                </div>
+              {% endif %}
+            </div>
+            
+            <!-- Price -->
+            {% if price %}
+              <div class="py-4 border-y border-gray-100">
+                <div class="flex items-baseline gap-3">
+                  {% if special %}
+                    <span class="text-3xl font-bold text-gray-900">{{ special }}</span>
+                    <span class="text-lg text-gray-400 line-through">{{ price }}</span>
+                    <span class="badge-danger">Sale</span>
+                  {% else %}
+                    <span class="text-3xl font-bold text-gray-900">{{ price }}</span>
+                  {% endif %}
+                </div>
+                {% if tax %}
+                  <p class="text-sm text-gray-500 mt-1">{{ text_tax }} {{ tax }}</p>
+                {% endif %}
+                {% if points %}
+                  <p class="text-sm text-gray-500 mt-1">{{ text_points }} {{ points }}</p>
+                {% endif %}
+                
+                {% if discounts %}
+                  <div class="mt-4 p-4 bg-amber-50 rounded-xl">
+                    <p class="text-sm font-medium text-amber-800 mb-2">Bulk Discounts</p>
+                    {% for discount in discounts %}
+                      <p class="text-sm text-amber-700">{{ discount.quantity }}{{ text_discount }}{{ discount.price }}</p>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+            
+            <!-- Product Meta -->
+            <div class="space-y-2 text-sm">
+              {% if manufacturer %}
+                <div class="flex">
+                  <span class="text-gray-500 w-24">{{ text_manufacturer }}</span>
+                  <a href="{{ manufacturers }}" class="text-primary-600 hover:underline">{{ manufacturer }}</a>
+                </div>
+              {% endif %}
+              <div class="flex">
+                <span class="text-gray-500 w-24">{{ text_model }}</span>
+                <span class="text-gray-900">{{ model }}</span>
+              </div>
+              {% for product_code in product_codes %}
+                <div class="flex">
+                  <span class="text-gray-500 w-24">{{ product_code.code }}</span>
+                  <span class="text-gray-900">{{ product_code.value }}</span>
+                </div>
+              {% endfor %}
+              <div class="flex">
+                <span class="text-gray-500 w-24">{{ text_stock }}</span>
+                <span class="{% if stock == 'In Stock' %}text-green-600{% else %}text-gray-900{% endif %}">{{ stock }}</span>
+              </div>
+            </div>
+            
+            <!-- Add to Cart Form -->
+            <div id="product">
+              <form id="form-product" class="space-y-6">
+                
+                <!-- Options -->
+                {% if options %}
+                  <div class="space-y-4">
+                    <h3 class="font-semibold text-gray-900">{{ text_option }}</h3>
+                    {% for option in options %}
+                      {% if option.type == 'select' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label for="input-option-{{ option.product_option_id }}" class="form-label">{{ option.name }}</label>
+                          <select name="option[{{ option.product_option_id }}]" id="input-option-{{ option.product_option_id }}" class="form-select">
+                            <option value="">{{ text_select }}</option>
+                            {% for option_value in option.product_option_value %}
+                              <option value="{{ option_value.product_option_value_id }}">
+                                {{ option_value.name }}{% if option_value.price %} ({{ option_value.price_prefix }}{{ option_value.price }}){% endif %}
+                              </option>
+                            {% endfor %}
+                          </select>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+
+                      {% if option.type == 'radio' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label class="form-label">{{ option.name }}</label>
+                          <div id="input-option-{{ option.product_option_id }}" class="space-y-2">
+                            {% for option_value in option.product_option_value %}
+                              <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" class="w-4 h-4 text-primary-600"/>
+                                {% if option_value.image %}
+                                  <img src="{{ option_value.image }}" alt="{{ option_value.name }}" class="w-10 h-10 object-cover rounded"/>
+                                {% endif %}
+                                <span class="flex-1">{{ option_value.name }}</span>
+                                {% if option_value.price %}
+                                  <span class="text-gray-500">{{ option_value.price_prefix }}{{ option_value.price }}</span>
+                                {% endif %}
+                              </label>
+                            {% endfor %}
+                          </div>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+
+                      {% if option.type == 'checkbox' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label class="form-label">{{ option.name }}</label>
+                          <div id="input-option-{{ option.product_option_id }}" class="space-y-2">
+                            {% for option_value in option.product_option_value %}
+                              <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" class="w-4 h-4 text-primary-600 rounded"/>
+                                {% if option_value.image %}
+                                  <img src="{{ option_value.image }}" alt="{{ option_value.name }}" class="w-10 h-10 object-cover rounded"/>
+                                {% endif %}
+                                <span class="flex-1">{{ option_value.name }}</span>
+                                {% if option_value.price %}
+                                  <span class="text-gray-500">{{ option_value.price_prefix }}{{ option_value.price }}</span>
+                                {% endif %}
+                              </label>
+                            {% endfor %}
+                          </div>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+
+                      {% if option.type == 'text' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label for="input-option-{{ option.product_option_id }}" class="form-label">{{ option.name }}</label>
+                          <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" placeholder="{{ option.name }}" id="input-option-{{ option.product_option_id }}" class="form-input"/>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+
+                      {% if option.type == 'textarea' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label for="input-option-{{ option.product_option_id }}" class="form-label">{{ option.name }}</label>
+                          <textarea name="option[{{ option.product_option_id }}]" rows="4" placeholder="{{ option.name }}" id="input-option-{{ option.product_option_id }}" class="form-input">{{ option.value }}</textarea>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+
+                      {% if option.type == 'file' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label class="form-label">{{ option.name }}</label>
+                          <button type="button" id="button-upload-{{ option.product_option_id }}" data-oc-toggle="upload" data-oc-url="{{ upload }}" data-oc-target="#input-option-{{ option.product_option_id }}" data-oc-size-max="{{ config_file_max_size }}" data-oc-size-error="{{ error_upload_size }}" class="btn-secondary w-full">
+                            <i class="fa-solid fa-upload"></i> {{ button_upload }}
+                          </button>
+                          <input type="hidden" name="option[{{ option.product_option_id }}]" value="" id="input-option-{{ option.product_option_id }}"/>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+
+                      {% if option.type == 'date' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label for="input-option-{{ option.product_option_id }}" class="form-label">{{ option.name }}</label>
+                          <input type="date" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" class="form-input"/>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+
+                      {% if option.type == 'time' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label for="input-option-{{ option.product_option_id }}" class="form-label">{{ option.name }}</label>
+                          <input type="time" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" class="form-input"/>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+
+                      {% if option.type == 'datetime' %}
+                        <div class="{% if option.required %}required{% endif %}">
+                          <label for="input-option-{{ option.product_option_id }}" class="form-label">{{ option.name }}</label>
+                          <input type="datetime-local" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" class="form-input"/>
+                          <div id="error-option-{{ option.product_option_id }}" class="form-error hidden"></div>
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+                {% if subscription_plans %}
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-3">{{ text_subscription }}</h3>
+                    <select name="subscription_plan_id" id="input-subscription" class="form-select">
+                      <option value="">{{ text_select }}</option>
+                      {% for subscription_plan in subscription_plans %}
+                        <option value="{{ subscription_plan.subscription_plan_id }}">{{ subscription_plan.name }}</option>
+                      {% endfor %}
+                    </select>
+                    {% for subscription_plan in subscription_plans %}
+                      <div id="subscription-description-{{ subscription_plan.subscription_plan_id }}" class="text-sm text-gray-600 mt-2 subscription hidden">{{ subscription_plan.description }}</div>
+                    {% endfor %}
+                    <div id="error-subscription" class="form-error hidden"></div>
+                  </div>
+                {% endif %}
+                
+                <!-- Quantity & Add to Cart -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden">
+                    <button type="button" onclick="decrementQty()" class="px-4 py-3 text-gray-600 hover:bg-gray-100 transition-colors">
+                      <i class="fa-solid fa-minus"></i>
+                    </button>
+                    <input type="text" name="quantity" value="{{ minimum }}" id="input-quantity" class="w-16 text-center border-0 focus:ring-0 text-gray-900 font-medium"/>
+                    <button type="button" onclick="incrementQty()" class="px-4 py-3 text-gray-600 hover:bg-gray-100 transition-colors">
+                      <i class="fa-solid fa-plus"></i>
+                    </button>
+                  </div>
+                  <button type="submit" id="button-cart" class="btn-primary flex-1 py-3">
+                    <i class="fa-solid fa-shopping-bag"></i>
+                    {{ button_cart }}
+                  </button>
+                  <input type="hidden" name="product_id" value="{{ product_id }}" id="input-product-id"/>
+                </div>
+                
+                {% if minimum > 1 %}
+                  <div class="flex items-center gap-2 p-3 bg-amber-50 text-amber-800 rounded-xl text-sm">
+                    <i class="fa-solid fa-circle-info"></i>
+                    {{ text_minimum }}
+                  </div>
+                {% endif %}
+                
+                <div id="error-quantity" class="form-error hidden"></div>
+              </form>
+            </div>
+            
+            <!-- Wishlist & Compare -->
+            <form method="post" data-oc-toggle="ajax" class="flex gap-2">
+              <button type="submit" formaction="{{ wishlist_add }}" class="btn-outline flex-1">
+                <i class="fa-solid fa-heart"></i>
+                {{ button_wishlist }}
+              </button>
+              <button type="submit" formaction="{{ compare_add }}" class="btn-outline flex-1">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                {{ button_compare }}
+              </button>
+              <input type="hidden" name="product_id" value="{{ product_id }}"/>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Tabs Section -->
+        <div class="card">
+          <div class="border-b border-gray-100">
+            <nav class="flex overflow-x-auto" role="tablist">
+              <button type="button" class="px-6 py-4 text-sm font-medium text-gray-600 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600 transition-colors whitespace-nowrap active" id="tab-btn-description" data-bs-toggle="tab" data-bs-target="#tab-description" role="tab">
+                {{ tab_description }}
+              </button>
+              {% if attribute_groups %}
+                <button type="button" class="px-6 py-4 text-sm font-medium text-gray-600 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600 transition-colors whitespace-nowrap" id="tab-btn-specification" data-bs-toggle="tab" data-bs-target="#tab-specification" role="tab">
+                  {{ tab_attribute }}
+                </button>
+              {% endif %}
+              {% if review_status %}
+                <button type="button" class="px-6 py-4 text-sm font-medium text-gray-600 hover:text-primary-600 border-b-2 border-transparent hover:border-primary-600 transition-colors whitespace-nowrap" id="tab-btn-review" data-bs-toggle="tab" data-bs-target="#tab-review" role="tab">
+                  {{ tab_review }}
+                </button>
+              {% endif %}
+            </nav>
+          </div>
+          
+          <div class="tab-content p-6">
+            <div id="tab-description" class="tab-pane fade show active" role="tabpanel">
+              <div class="prose prose-gray max-w-none">{{ description }}</div>
+              {% if tags %}
+                <div class="mt-6 pt-6 border-t border-gray-100">
+                  <span class="text-sm text-gray-500">{{ text_tags }}</span>
+                  <div class="flex flex-wrap gap-2 mt-2">
+                    {% for tag in tags %}
+                      <a href="{{ tag.href }}" class="px-3 py-1 bg-gray-100 hover:bg-primary-50 hover:text-primary-600 rounded-full text-sm transition-colors">{{ tag.tag }}</a>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+            
+            {% if attribute_groups %}
+              <div id="tab-specification" class="tab-pane fade" role="tabpanel">
+                <div class="space-y-6">
+                  {% for attribute_group in attribute_groups %}
+                    <div>
+                      <h3 class="font-semibold text-gray-900 mb-3">{{ attribute_group.name }}</h3>
+                      <div class="bg-gray-50 rounded-xl overflow-hidden">
+                        {% for attribute in attribute_group.attribute %}
+                          <div class="flex {% if not loop.last %}border-b border-gray-200{% endif %}">
+                            <span class="w-1/3 px-4 py-3 text-sm text-gray-500 bg-gray-100">{{ attribute.name }}</span>
+                            <span class="flex-1 px-4 py-3 text-sm text-gray-900">{{ attribute.text }}</span>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+            
+            {% if review_status %}
+              <div id="tab-review" class="tab-pane fade" role="tabpanel">
+                {{ review }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+        
+        <!-- Related Products -->
+        <div class="mt-12">
+          {{ related }}
+        </div>
+        
+        {{ content_bottom }}
+      </div>
+      
+      {{ column_right }}
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+function incrementQty() {
+  var input = document.getElementById('input-quantity');
+  input.value = parseInt(input.value) + 1;
+}
+
+function decrementQty() {
+  var input = document.getElementById('input-quantity');
+  if (parseInt(input.value) > 1) {
+    input.value = parseInt(input.value) - 1;
+  }
+}
+
+$('#input-subscription').on('change', function(e) {
+    var element = this;
+    $('.subscription').addClass('hidden');
+    $('#subscription-description-' + $(element).val()).removeClass('hidden');
+});
+
+$('#form-product').on('submit', function(e) {
+    e.preventDefault();
+
+    $.ajax({
+        url: 'index.php?route=checkout/cart.add&language={{ language }}',
+        type: 'post',
+        data: $('#form-product').serialize(),
+        dataType: 'json',
+        contentType: 'application/x-www-form-urlencoded',
+        cache: false,
+        processData: false,
+        beforeSend: function() {
+            $('#button-cart').prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i> Adding...');
+        },
+        complete: function() {
+            $('#button-cart').prop('disabled', false).html('<i class="fa-solid fa-shopping-bag"></i> {{ button_cart }}');
+        },
+        success: function(json) {
+            $('#form-product').find('.is-invalid').removeClass('is-invalid');
+            $('#form-product').find('.form-error').addClass('hidden').html('');
+
+            if (json['error']) {
+                for (key in json['error']) {
+                    $('#input-' + key.replaceAll('_', '-')).addClass('is-invalid');
+                    $('#error-' + key.replaceAll('_', '-')).html(json['error'][key]).removeClass('hidden');
+                }
+            }
+
+            if (json['success']) {
+                $('#alert').prepend('<div class="bg-green-50 border border-green-200 text-green-800 rounded-xl p-4 mb-2 flex items-center gap-3 animate-slide-down pointer-events-auto"><i class="fa-solid fa-circle-check"></i><span class="flex-1">' + json['success'] + '</span><button type="button" class="text-green-600 hover:text-green-800" onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button></div>');
+                $('#cart').load('index.php?route=common/cart.info&language={{ language }}');
+                
+                setTimeout(function() {
+                  $('#alert .bg-green-50').first().remove();
+                }, 5000);
+            }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            console.log(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+});
+
+$(document).ready(function() {
+    $('.magnific-popup').magnificPopup({
+        type: 'image',
+        delegate: 'a',
+        gallery: { enabled: true }
+    });
+});
+</script>
+{{ footer }}

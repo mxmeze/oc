@@ -1,0 +1,49 @@
+<nav class="flex items-center justify-center my-8">
+  <ul class="flex items-center gap-1">
+    {% if first %}
+      <li>
+        <a href="{{ first }}" class="flex items-center justify-center w-10 h-10 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fa-solid fa-angles-left text-xs"></i>
+        </a>
+      </li>
+    {% endif %}
+    {% if prev %}
+      <li>
+        <a href="{{ prev }}" class="flex items-center justify-center w-10 h-10 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </a>
+      </li>
+    {% endif %}
+    
+    {% for link in links %}
+      {% if link.page == page %}
+        <li>
+          <span class="flex items-center justify-center w-10 h-10 rounded-lg bg-primary-600 text-white font-medium">
+            {{ link.page }}
+          </span>
+        </li>
+      {% else %}
+        <li>
+          <a href="{{ link.href }}" class="flex items-center justify-center w-10 h-10 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors font-medium">
+            {{ link.page }}
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+    
+    {% if next %}
+      <li>
+        <a href="{{ next }}" class="flex items-center justify-center w-10 h-10 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </a>
+      </li>
+    {% endif %}
+    {% if last %}
+      <li>
+        <a href="{{ last }}" class="flex items-center justify-center w-10 h-10 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+          <i class="fa-solid fa-angles-right text-xs"></i>
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
